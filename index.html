@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café Lambreta | Raipur's Coziest Coffee Experience</title>
+    <meta name="description" content="Slow moments, served warm. Experience the finest coffee, artisan pastries, and cozy vibes at Café Lambreta, Raipur.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/OBJLoader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/MTLLoader.js"></script>
+    
+    <!-- GSAP for smooth animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="#" class="logo">Lambreta</a>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#menu">Menu</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#instagram">Follow Us</a>
+                <a href="#visit">Visit</a>
+            </div>
+            <button class="nav-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-video-container">
+            <video class="hero-video" autoplay muted loop playsinline>
+                <source src="hero-video.mp4" type="video/mp4">
+            </video>
+            <div class="hero-video-overlay"></div>
+        </div>
+        <div class="hero-scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- 3D Coffee Cup Container (fixed position, moves with scroll) -->
+    <div id="coffee-canvas-container">
+        <canvas id="coffee-canvas"></canvas>
+    </div>
+
+    <!-- About Section -->
+    <section class="section about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <span class="section-tag">Our Story</span>
+                <h2 class="section-title">Where Every<br>Sip Tells a Story</h2>
+                <p class="about-text">
+                    Nestled in the heart of Raipur, Café Lambreta is more than just a coffee shop—it's a sanctuary for those who appreciate the art of slowing down. From our carefully sourced beans to our handcrafted pastries, every detail is designed to create moments worth savoring.
+                </p>
+                <p class="about-text">
+                    Whether you're seeking a quiet corner to work, a cozy spot for conversations, or simply a place to enjoy a perfect cup of coffee, Lambreta welcomes you home.
+                </p>
+            </div>
+            <div class="about-features">
+                <div class="feature">
+                    <span class="feature-number">01</span>
+                    <h3>Artisan Coffee</h3>
+                    <p>Carefully crafted beverages from premium beans</p>
+                </div>
+                <div class="feature">
+                    <span class="feature-number">02</span>
+                    <h3>Fresh Bakery</h3>
+                    <p>Croissants, sourdough & daily fresh treats</p>
+                </div>
+                <div class="feature">
+                    <span class="feature-number">03</span>
+                    <h3>Cozy Ambiance</h3>
+                    <p>Two floors of warm, inviting spaces</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Highlights Section -->
+    <section class="section menu" id="menu">
+        <div class="container">
+            <span class="section-tag">Our Menu</span>
+            <h2 class="section-title">Taste the<br>Difference</h2>
+            
+            <div class="menu-grid">
+                <div class="menu-category">
+                    <h3 class="menu-category-title">Coffee & Drinks</h3>
+                    <ul class="menu-items">
+                        <li><span>Signature Espresso</span></li>
+                        <li><span>Cappuccino</span></li>
+                        <li><span>Matcha Latte</span></li>
+                        <li><span>Mint Refresher</span></li>
+                        <li><span>Specialty Teas</span></li>
+                    </ul>
+                </div>
+                <div class="menu-category">
+                    <h3 class="menu-category-title">Bakery & Pastries</h3>
+                    <ul class="menu-items">
+                        <li><span>Butter Croissant</span></li>
+                        <li><span>Mushroom Croissant</span></li>
+                        <li><span>Sourdough Bread</span></li>
+                        <li><span>Tres Leches Cake</span></li>
+                        <li><span>Red Velvet Cake</span></li>
+                    </ul>
+                </div>
+                <div class="menu-category">
+                    <h3 class="menu-category-title">Food</h3>
+                    <ul class="menu-items">
+                        <li><span>Artisan Pasta</span></li>
+                        <li><span>Wood-fired Pizza</span></li>
+                        <li><span>Rice Bowls</span></li>
+                        <li><span>Gourmet Sandwiches</span></li>
+                        <li><span>French Fries</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="section gallery" id="gallery">
+        <div class="container">
+            <span class="section-tag">Gallery</span>
+            <h2 class="section-title">Captured<br>Moments</h2>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="C08C1AE0-C69C-440F-915D-C57399353155.jpeg" alt="Café Lambreta" loading="lazy">
+            </div>
+            <div class="gallery-item">
+                <img src="30281D00-1476-4E19-BA1F-609EA2064C1A.jpeg" alt="Café Lambreta" loading="lazy">
+            </div>
+            <div class="gallery-item">
+                <img src="30281D00-1476-4E19-BA1F-609EA2064C1A%20(1).jpeg" alt="Café Lambreta" loading="lazy">
+            </div>
+            <div class="gallery-item">
+                <img src="2218A722-D0B3-4391-9A9D-7E0BF04E5105.jpeg" alt="Café Lambreta" loading="lazy">
+            </div>
+            <div class="gallery-item">
+                <img src="0EF92F18-092F-4F06-B6FD-3FD4EDC2644B.jpeg" alt="Café Lambreta" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram Feed Section -->
+    <section class="section instagram-section" id="instagram">
+        <div class="container">
+            <span class="section-tag">@cafelambreta</span>
+            <h2 class="section-title">Follow Our<br>Journey</h2>
+            <p class="instagram-intro">Stay updated with our latest creations, events, and cozy moments</p>
+        </div>
+        
+        <div class="instagram-feed">
+            <!-- Instagram Feed Embed -->
+            <div class="instagram-feed-container">
+                <!-- Elfsight Instagram Feed Widget -->
+                <script src="https://static.elfsight.com/platform/platform.js" async></script>
+                <div class="elfsight-app-placeholder" data-elfsight-app-lazy data-instagram-username="cafelambreta">
+                    <!-- Fallback Instagram posts -->
+                    <div class="instagram-fallback-grid">
+                        <a href="https://www.instagram.com/reel/DT-DOh3D9NJ/" target="_blank" class="instagram-post">
+                            <div class="instagram-post-overlay">
+                                <span class="play-icon">▶</span>
+                                <p>Slow moments, served warm...</p>
+                            </div>
+                            <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=400&h=400&fit=crop" alt="Instagram post">
+                        </a>
+                        <a href="https://www.instagram.com/reel/DT5N91vjbTW/" target="_blank" class="instagram-post">
+                            <div class="instagram-post-overlay">
+                                <span class="play-icon">▶</span>
+                                <p>From pitch to cup ☕</p>
+                            </div>
+                            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=400&h=400&fit=crop" alt="Instagram post">
+                        </a>
+                        <a href="https://www.instagram.com/reel/DUnTgD_jWKM/" target="_blank" class="instagram-post">
+                            <div class="instagram-post-overlay">
+                                <span class="play-icon">▶</span>
+                                <p>They hate us cus they ain't us</p>
+                            </div>
+                            <img src="https://images.unsplash.com/photo-1497515114629-f71d768fd07c?w=400&h=400&fit=crop" alt="Instagram post">
+                        </a>
+                        <a href="https://www.instagram.com/reel/DUVHpw3DUdP/" target="_blank" class="instagram-post">
+                            <div class="instagram-post-overlay">
+                                <span class="play-icon">▶</span>
+                                <p>Social media life 📱</p>
+                            </div>
+                            <img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=400&h=400&fit=crop" alt="Instagram post">
+                        </a>
+                        <a href="https://www.instagram.com/reel/DUdO3oCiD4U/" target="_blank" class="instagram-post">
+                            <div class="instagram-post-overlay">
+                                <span class="play-icon">▶</span>
+                                <p>Empty plates, Full hearts 🤎</p>
+                            </div>
+                            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&h=400&fit=crop" alt="Instagram post">
+                        </a>
+                        <a href="https://www.instagram.com/p/DUQW7KQiFy1/" target="_blank" class="instagram-post">
+                            <div class="instagram-post-overlay">
+                                <p>Golden layers 🥐</p>
+                            </div>
+                            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=400&h=400&fit=crop" alt="Instagram post">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="instagram-cta">
+            <a href="https://www.instagram.com/cafelambreta/" target="_blank" class="btn btn-outline">
+                Follow @cafelambreta
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- Visit Section -->
+    <section class="section visit" id="visit">
+        <div class="container">
+            <div class="visit-content">
+                <div class="visit-info">
+                    <span class="section-tag">Find Us</span>
+                    <h2 class="section-title">Come Say<br>Hello</h2>
+                    
+                    <div class="visit-details">
+                        <div class="visit-detail">
+                            <h4>Location</h4>
+                            <p>Café Lambreta<br>Raipur, Chhattisgarh<br>India</p>
+                        </div>
+                        <div class="visit-detail">
+                            <h4>Hours</h4>
+                            <p>Monday - Sunday<br>9:00 AM - 11:00 PM</p>
+                        </div>
+                        <div class="visit-detail">
+                            <h4>Contact</h4>
+                            <p>
+                                <a href="https://www.instagram.com/cafelambreta/" target="_blank">@cafelambreta</a>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <a href="https://maps.google.com/?q=Cafe+Lambreta+Raipur" target="_blank" class="btn btn-primary">
+                        Get Directions
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                </div>
+                
+                <div class="visit-map">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d238132.66055578985!2d81.54650987578125!3d21.251384200000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a28dda23be28229%3A0x163ee1204ff9e240!2sRaipur%2C%20Chhattisgarh!5e0!3m2!1sen!2sin!4v1707744000000!5m2!1sen!2sin"
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3 class="footer-logo">Lambreta</h3>
+                    <p>Slow moments, served warm.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#home">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#menu">Menu</a>
+                    <a href="#gallery">Gallery</a>
+                    <a href="#visit">Visit</a>
+                </div>
+                <div class="footer-social">
+                    <a href="https://www.instagram.com/cafelambreta/" target="_blank" aria-label="Instagram">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Café Lambreta. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Instagram Embed Script -->
+    <script async src="//www.instagram.com/embed.js"></script>
+    
+    <!-- Main Script -->
+    <script src="main.js"></script>
+</body>
+</html>
